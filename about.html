@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="am" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#213f38" />
+    <meta
+      name="description"
+      content="የኢትዮጵያ ኦርቶዶክስ ጸሎቶችን፣ የኢትዮጵያ የቀን መቁጠሪያንና የኦሪየንታል ኦርቶዶክስ ታሪክን ያስሱ። እያደገ ያለ የማኅበረሰብ ቤተ መጻሕፍት።"
+      data-i18n-content="Explore Ethiopian Orthodox prayers, the Ethiopian calendar, and the history of the Oriental Orthodox Church. A community library in the making."
+    />
+    <title data-i18n="About | Tewahedo">ስለ እኛ | ተዋሕዶ</title>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="calendar.js" defer></script>
+    <script src="observances.js" defer></script>
+    <script src="artworks.js" defer></script>
+    <script src="amharic.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="pages.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main"><span data-i18n="Skip to content">ወደ ዋናው ይዘት ይሂዱ</span></a>
+    <div class="announcement">
+      <span data-i18n="Rooted in faith. Connected in community.">በእምነት የጸናን፣ በማኅበረሰብ የተሳሰርን።</span>
+      <span><span data-i18n="A new home for our shared tradition.">ለጋራ ትውፊታችን አዲስ መገናኛ።</span></span>
+    </div>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html#home" aria-label="ተዋሕዶ፦ መነሻ ገጽ" data-i18n-aria-label="Tewahedo home"
+          ><span class="brand-mark" aria-hidden="true">✣</span
+          ><span><span data-i18n="Tewahedo">ተዋሕዶ</span><small lang="am">ተዋሕዶ</small></span></a
+        >
+        <button
+          class="menu-button icon-button"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="የመምረጫ ዝርዝሩን ክፈት"
+          data-i18n-aria-label="Open navigation"
+        >
+          ☰
+        </button>
+        <nav id="main-nav" aria-label="ዋና መምረጫ" data-i18n-aria-label="Main navigation">
+          <a href="index.html#home"><span data-i18n="Home">መነሻ</span></a
+          ><a href="index.html#library"><span data-i18n="Prayers &amp; books">ጸሎቶችና መጻሕፍት</span></a
+          ><a href="index.html#calendar"><span data-i18n="Calendar">የቀን መቁጠሪያ</span></a
+          ><a href="index.html#learn"><span data-i18n="History &amp; faith">ታሪክና እምነት</span></a>
+          <a class="active" aria-current="page" href="about.html"><span data-i18n="About">ስለ እኛ</span></a>
+          <a href="saints.html"><span data-i18n="Saints">ቅዱሳን</span></a>
+          <a href="contact.html"><span data-i18n="Contact">ያግኙን</span></a>
+        </nav>
+        <label class="language-control"
+          ><span class="sr-only"><span data-i18n="Language">ቋንቋ</span></span
+          ><select id="site-language" aria-label="ቋንቋ" data-i18n-aria-label="Language">
+            <option value="am" lang="am" translate="no">አማርኛ</option>
+            <option value="en" lang="en" translate="no">English</option>
+          </select></label
+        >
+      </div>
+    </header>
+
+    <main id="main" class="container inner-page">
+      <div class="split">
+        <section>
+          <p class="eyebrow"><span data-i18n="About the project">ስለ ፕሮጀክቱ</span></p>
+          <h1><span data-i18n="A library for our community">ለማኅበረሰባችን የተዘጋጀ ቤተ መጻሕፍት</span></h1>
+          <p>
+            <span
+              data-i18n="We built Tewahedo for readers who want to find a prayer, look up a saint or learn about the Ethiopian Orthodox Church in Amharic and English."
+              >ተዋሕዶን ያዘጋጀነው ጸሎት ለመፈለግ፣ ስለ ቅዱሳን ለማወቅና ስለ ኢትዮጵያ ኦርቶዶክስ ቤተ ክርስቲያን በአማርኛና በእንግሊዝኛ ለማንበብ ለሚፈልጉ ሰዎች ነው።</span
+            >
+          </p>
+          <h2><span data-i18n="How we choose sources">ምንጮችን እንዴት እንመርጣለን?</span></h2>
+          <p>
+            <span
+              data-i18n="We compare parish calendars and credit the artwork beside each entry. Our book guides link to further reading while complete texts await review."
+              >የአጥቢያ አብያተ ክርስቲያናትን የቀን መቁጠሪያዎች እናነጻጽራለን። የእያንዳንዱን ሥዕል ምንጭ እንጠቅሳለን። ሙሉ ጽሑፎቹ እስኪገመገሙ ድረስ የመጻሕፍቱ መግቢያዎች ወደ ተጨማሪ ንባብ
+              ይመራሉ።</span
+            >
+          </p>
+          <a class="button button-primary" href="saints.html"
+            ><span data-i18n="Explore the monthly cycle">ወርኃዊ መታሰቢያዎችን ያስሱ</span> ↗</a
+          >
+        </section>
+        <section class="paper-card">
+          <img src="images/nativity.jpg" alt="Nativity Girls’ School" width="94" height="94" />
+          <h2><span data-i18n="Project team">የፕሮጀክቱ ቡድን</span></h2>
+          <p>Nativity Girls’ School · Addis Ababa</p>
+          <ul translate="no">
+            <li>Obse Bacha</li>
+            <li>Ruhama Ayele</li>
+            <li>Afomiya Twedros</li>
+          </ul>
+          <a class="credit" href="https://www.ethio.me/pages/NativityGirlsSchool/photos"
+            ><span data-i18n="School logo source">የትምህርት ቤቱ አርማ ምንጭ</span> ↗</a
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="container site-footer">
+      <a class="brand" href="index.html#home">✣ <span data-i18n="Tewahedo">ተዋሕዶ</span></a>
+      <p><span data-i18n="Independent community project">ገለልተኛ የማኅበረሰብ ፕሮጀክት</span></p>
+      <div>
+        <a href="about.html"><span data-i18n="About">ስለ እኛ</span></a
+        ><a href="contact.html"><span data-i18n="Contact">ያግኙን</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

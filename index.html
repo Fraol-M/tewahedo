@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="am" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#213f38">
+  <meta name="description" content="የኢትዮጵያ ኦርቶዶክስ ጸሎቶችን፣ የኢትዮጵያ የቀን መቁጠሪያንና የኦሪየንታል ኦርቶዶክስ ታሪክን ያስሱ። እያደገ ያለ የማኅበረሰብ ቤተ መጻሕፍት።" data-i18n-content="Explore Ethiopian Orthodox prayers, the Ethiopian calendar, and the history of the Oriental Orthodox Church. A community library in the making.">
+  <title data-i18n="Tewahedo — Faith, carried together">ተዋሕዶ — በእምነት አንድ ሆነን</title>
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="calendar.js" defer></script>
+  <script src="observances.js" defer></script>
+  <script src="artworks.js" defer></script>
+  <script src="amharic.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="navigation.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span data-i18n="Skip to content">ወደ ዋናው ይዘት ይሂዱ</span></a>
+  <div class="announcement"><span data-i18n="Rooted in faith. Connected in community.">በእምነት የጸናን፣ በማኅበረሰብ የተሳሰርን።</span> <span><span data-i18n="A new home for our shared tradition.">ለጋራ ትውፊታችን አዲስ መገናኛ።</span></span></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="ተዋሕዶ፦ መነሻ ገጽ" data-i18n-aria-label="Tewahedo home"><span class="brand-mark" aria-hidden="true">✣</span><span><span data-i18n="Tewahedo">ተዋሕዶ</span><small lang="am">ተዋሕዶ</small></span></a>
+      <button class="menu-button icon-button" aria-expanded="false" aria-controls="main-nav" aria-label="የመምረጫ ዝርዝሩን ክፈት" data-i18n-aria-label="Open navigation">☰</button>
+      <nav id="main-nav" aria-label="ዋና መምረጫ" data-i18n-aria-label="Main navigation">
+        <a href="#home" class="active"><span data-i18n="Home">መነሻ</span></a><a href="#library"><span data-i18n="Prayers &amp; books">ጸሎቶችና መጻሕፍት</span></a><a href="#calendar"><span data-i18n="Calendar">የቀን መቁጠሪያ</span></a><a href="#learn"><span data-i18n="History &amp; faith">ታሪክና እምነት</span></a>
+              <a href="about.html"><span data-i18n="About">ስለ እኛ</span></a>
+        <a href="saints.html"><span data-i18n="Saints">ቅዱሳን</span></a>
+        <a href="contact.html"><span data-i18n="Contact">ያግኙን</span></a>
+      </nav>
+      <label class="language-control"><span class="sr-only"><span data-i18n="Language">ቋንቋ</span></span><select id="site-language" aria-label="ቋንቋ" data-i18n-aria-label="Language"><option value="am" lang="am" translate="no">አማርኛ</option><option value="en" lang="en" translate="no">English</option></select></label>
+
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="tiny-cross" aria-hidden="true">✣</span> <span data-i18n="Ethiopian Orthodox Tewahedo">ኢትዮጵያ ኦርቶዶክስ ተዋሕዶ</span></div>
+        <p class="amharic-intro" lang="am">እንኳን በደህና መጡ</p>
+        <h1 id="hero-title"><span data-i18n="An ancient faith.">ጥንታዊ እምነት።</span><br><span data-i18n="A"></span> <em><span data-i18n="living connection.">ሕያው ግንኙነት።</span></em></h1>
+        <p class="hero-description"><span data-i18n="A place to deepen your prayer, follow the rhythm of the Church, and discover the stories that connect us.">ጸሎትዎን ለማጠናከር፣ የቤተ ክርስቲያንን ሥርዓት ለመከተልና የጋራ ታሪካችንን ለማወቅ የተዘጋጀ መገናኛ።</span></p>
+        <div class="hero-actions"><a class="button button-primary" href="#library"><span data-i18n="Discover the library">መጻሕፍትን ይመልከቱ</span> <span aria-hidden="true">↗</span></a><a class="text-link" href="#calendar"><span data-i18n="Today in the Church">ዛሬ በቤተ ክርስቲያን</span> <span aria-hidden="true">→</span></a></div>
+        <div class="hero-footnote"><span class="small-line"></span> <span data-i18n="For our community. For generations to come.">ለማኅበረሰባችን። ለሚመጣውም ትውልድ።</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-topline"><span><span data-i18n="FAITH · HERITAGE · COMMUNITY">እምነት · ቅርስ · ማኅበረሰብ</span></span><span aria-hidden="true">✣</span></div>
+        <svg class="church-art" viewBox="0 0 520 390" role="img" aria-labelledby="church-title">
+          <title id="church-title" data-i18n="An original illustration of a round Ethiopian church among mountain silhouettes">በተራሮች መካከል የምትገኝ ክብ የኢትዮጵያ ቤተ ክርስቲያን ሥዕላዊ መግለጫ</title>
+          <defs>
+            <linearGradient id="sun-grad" x2="0" y2="1"><stop stop-color="#f0d499"/><stop offset="1" stop-color="#c0b589"/></lineargradient>
+            <linearGradient id="roof-grad" x2="0.9" y2="1"><stop stop-color="#f5e1b2"/><stop offset="1" stop-color="#bc8b4b"/></lineargradient>
+            <linearGradient id="wall-grad" x2="1" y2="0"><stop stop-color="#e8d0a0"/><stop offset=".5" stop-color="#fff1d2"/><stop offset="1" stop-color="#cab078"/></lineargradient>
+            <pattern id="roof-lines" width="17" height="9" patternUnits="userSpaceOnUse"><path d="M0 8H17" stroke="#715b37" stroke-opacity=".18" fill="none"/></pattern>
+          </defs>
+          <circle cx="273" cy="164" r="124" fill="url(#sun-grad)" opacity=".9"/>
+          <circle cx="273" cy="164" r="139" fill="none" stroke="#e5d8b4" stroke-opacity=".22"/>
+          <circle cx="273" cy="164" r="153" fill="none" stroke="#e5d8b4" stroke-opacity=".12" stroke-dasharray="2 7"/>
+          <path d="M0 292 76 202 144 268 197 229 259 287 340 211 403 255 455 201 520 270V390H0Z" fill="#668475" opacity=".47"/>
+          <path d="M0 322 82 278 163 313 234 279 313 322 407 270 520 314V390H0Z" fill="#2b5246"/>
+          <ellipse cx="268" cy="354" rx="182" ry="18" fill="#112c26" opacity=".3"/>
+          <path d="M130 338H405L422 353H113Z" fill="#9c8a64"/>
+          <path d="M141 266Q269 236 396 266V330Q270 358 141 330Z" fill="url(#wall-grad)"/>
+          <path d="M145 273Q270 298 393 273" fill="none" stroke="#987242" stroke-width="5"/>
+          <path d="M169 279V336M211 285V343M326 284V342M370 279V335" stroke="#af915d" stroke-width="8"/>
+          <path d="M249 341V302A20 20 0 0 1 289 302V341Z" fill="#284a3c"/>
+          <path d="M269 284V343M255 309H283" stroke="#d5b77c" stroke-width="2"/>
+          <path d="M186 303V317M346 303V317" stroke="#355145" stroke-width="11"/>
+          <path d="M112 266 268 132 422 266Q271 307 112 266Z" fill="url(#roof-grad)"/>
+          <path d="M112 266 268 132 422 266Q271 307 112 266Z" fill="url(#roof-lines)"/>
+          <path d="M112 266Q270 305 422 266" fill="none" stroke="#e5c489" stroke-width="7"/>
+          <path d="M268 142V103M256 115H280M262 108H274M263 126H273" stroke="#f7e2af" stroke-width="4"/>
+          <path d="M77 338V284M77 289C40 301 41 326 77 319M78 298C112 298 117 323 78 329M452 338V290M452 297C422 304 423 325 452 320M452 307C482 303 487 329 452 331" fill="#173f32" stroke="#173f32" stroke-width="4"/>
+          <path d="M0 370Q135 341 214 366T520 360V390H0Z" fill="#173c31"/>
+        </svg>
+        <div class="art-caption"><span lang="am">አንድ እምነት። አንድ ማኅበረሰብ።</span><small><span data-i18n="One faith. One community.">አንድ እምነት። አንድ ማኅበረሰብ።</span></small></div>
+        <a class="today-card" href="#calendar"><span class="today-icon" aria-hidden="true">▦</span><span><small><span data-i18n="TODAY · ETHIOPIAN CALENDAR">ዛሬ · የኢትዮጵያ የቀን መቁጠሪያ</span></small><strong id="hero-date"><span data-i18n="Loading today’s date…">የዛሬ ቀን እየተጫነ ነው…</span></strong><span id="hero-gregorian"></span></span><span class="today-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <div class="pathway-strip"><div class="container pathway-inner"><span class="strip-label"><span data-i18n="A little closer, every day">በየቀኑ ወደ እምነታችን እንቅረብ</span></span><a href="#library"><span aria-hidden="true">01</span> <span data-i18n="A moment of prayer">ለጸሎት የሚሆን ጊዜ</span> <span aria-hidden="true">↗</span></a><a href="#calendar"><span aria-hidden="true">02</span> <span data-i18n="A rhythm of faith">የእምነት ሕይወት</span> <span aria-hidden="true">↗</span></a><a href="#learn"><span aria-hidden="true">03</span> <span data-i18n="A story to discover">የምናውቀው ታሪክ</span> <span aria-hidden="true">↗</span></a></div></div>
+
+    <section id="library" class="section container" aria-labelledby="library-title">
+      <div class="section-heading"><div><p class="eyebrow"><span data-i18n="The community library">የማኅበረሰቡ ቤተ መጻሕፍት</span></p><h2 id="library-title"><span data-i18n="Make room for">ለጸሎት</span> <em><span data-i18n="prayer.">ጊዜ ይስጡ።</span></em></h2></div><p><span data-i18n="Familiar prayers. Timeless wisdom.">የምናውቃቸው ጸሎቶች። ዘመን የማይሽረው ጥበብ።</span><br><span data-i18n="Find a place to begin, or return to.">ጸሎትዎን የሚጀምሩበትን ወይም የሚቀጥሉበትን መንገድ ያግኙ።</span></p></div>
+      <div class="library-toolbar"><div class="filter-list" role="group" aria-label="መጻሕፍትን በዓይነት ይምረጡ" data-i18n-aria-label="Filter library"><button class="filter active" data-filter="all" aria-pressed="true"><span data-i18n="All books">ሁሉም መጻሕፍት</span></button><button class="filter" data-filter="prayer" aria-pressed="false"><span data-i18n="Daily prayers">የዕለት ጸሎቶች</span></button><button class="filter" data-filter="liturgy" aria-pressed="false"><span data-i18n="Liturgy">ቅዳሴ</span></button><button class="filter" data-filter="saints" aria-pressed="false"><span data-i18n="Saints">ቅዱሳን</span></button><button class="filter" data-filter="saved" aria-pressed="false"><span data-i18n="Saved">የተቀመጡ</span> <span id="saved-count">0</span></button></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="book-search" type="search" placeholder="መጽሐፍ ይፈልጉ…" aria-label="መጻሕፍትን ፈልግ" data-i18n-placeholder="Find a book…" data-i18n-aria-label="Search books"></label></div>
+      <div id="book-grid" class="book-grid" aria-label="መጻሕፍት" data-i18n-aria-label="Books"></div>
+      <p class="result-note" id="book-results" role="status"></p>
+      <div class="editorial-note"><span aria-hidden="true">ⓘ</span><p><strong><span data-i18n="A library taking shape.">እያደገ ያለ ቤተ መጻሕፍት።</span></strong> <span data-i18n="Explore book introductions and source links. Full texts will be added after edition, permission, and church review.">የመጻሕፍትን መግቢያዎችና ምንጮች ይመልከቱ። እትሞቹ፣ የህትመት ፈቃዳቸውና የቤተ ክርስቲያን ግምገማ ከተረጋገጡ በኋላ ሙሉ ጽሑፎቹ ይጨመራሉ።</span></p></div>
+    </section>
+
+    <section class="calendar-section" id="calendar" aria-labelledby="calendar-title"><div class="container section">
+      <div class="section-heading"><div><p class="eyebrow"><span data-i18n="The rhythm of the Church">የቤተ ክርስቲያን የዓመት ዑደት</span></p><h2 id="calendar-title"><span data-i18n="Each day,">በእያንዳንዱ ቀን፣</span> <em><span data-i18n="a connection.">መንፈሳዊ ትስስር።</span></em></h2></div><label class="zone-label"><span data-i18n="Show today in">የዛሬን ቀን አሳይ በ</span><select id="timezone"><option value="Africa/Addis_Ababa" data-i18n="Ethiopia · Addis Ababa">ኢትዮጵያ · አዲስ አበባ</option><option value="local" data-i18n="My local time zone">ባለሁበት አካባቢ ሰዓት</option></select></label></div>
+      <div class="calendar-layout"><div class="calendar-panel"><div class="calendar-header"><div><h3 id="calendar-month"></h3><p id="calendar-range"></p></div><div class="calendar-controls"><button id="previous-month" class="icon-button" aria-label="ያለፈው የኢትዮጵያ ወር" data-i18n-aria-label="Previous Ethiopian month">←</button><button id="calendar-today" class="small-button"><span data-i18n="Today">ዛሬ</span></button><button id="next-month" class="icon-button" aria-label="የሚቀጥለው የኢትዮጵያ ወር" data-i18n-aria-label="Next Ethiopian month">→</button></div></div><div class="weekdays" aria-hidden="true"><span><span data-i18n="Sun">እሑድ</span></span><span><span data-i18n="Mon">ሰኞ</span></span><span><span data-i18n="Tue">ማክሰኞ</span></span><span><span data-i18n="Wed">ረቡዕ</span></span><span><span data-i18n="Thu">ሐሙስ</span></span><span><span data-i18n="Fri">ዓርብ</span></span><span><span data-i18n="Sat">ቅዳሜ</span></span></div><div id="calendar-days" class="calendar-days" role="group" aria-label="ቀን ይምረጡ" data-i18n-aria-label="Select a day"></div><div class="calendar-legend"><span><span data-i18n="Names: commemorations &amp; feasts">ስሞች፦ መታሰቢያዎችና በዓላት</span></span><span><span data-i18n="Small numerals: Gregorian day">ትንሹ ቁጥር፦ የጎርጎርዮሳዊ ቀን</span></span></div></div>
+      <aside class="day-panel" aria-labelledby="selected-date"><span class="eyebrow" id="selected-label"><span data-i18n="Selected day">የተመረጠው ቀን</span></span><h3 id="selected-date"></h3><p id="selected-gregorian"></p><div class="day-divider"></div><div id="day-events" aria-live="polite"></div><a class="text-link" href="https://www.ethiopianorthodox.org/english/calendar.html" target="_blank" rel="noopener noreferrer"><span data-i18n="About the Church calendar ↗">ስለ ቤተ ክርስቲያን የቀን መቁጠሪያ ↗</span></a><div class="calendar-note"><span data-i18n="Monthly commemorations for all 30 days, repeated in the twelve regular months. Parish lists may include other names. Pagume, movable feasts, fasting rules, and full daily readings need their own collection.">የ30ዎቹ ቀናት ወርኃዊ መታሰቢያዎች በአሥራ ሁለቱ ወራት ይደገማሉ። የአጥቢያ ዝርዝሮች ሌሎች ስሞችንም ሊያካትቱ ይችላሉ። የጳጉሜን፣ ተንቀሳቃሽ በዓላት፣ የጾም ሥርዓትና ሙሉ የዕለት ምንባባት በቀጣይ ይጨመራሉ።</span></div></aside></div>
+      <details class="monthly-guide"><summary><span data-i18n="The 30 days · monthly commemorations">30ዎቹ ቀናት · ወርኃዊ መታሰቢያዎች</span> <span aria-hidden="true">＋</span></summary><p><span data-i18n="Explore the monthly cycle. Select a day to see its names and sources above. Annual feasts are shown separately. During Pagume, choosing a day opens the following Meskerem.">ወርኃዊውን ዑደት ይመልከቱ። ስሞቹንና ምንጮቹን ለማየት ቀን ይምረጡ። ዓመታዊ በዓላት በተለየ ይታያሉ። በጳጉሜን ይህን መምረጫ ሲጠቀሙ የሚቀጥለው መስከረም ይከፈታል።</span></p><div id="monthly-guide-list" class="monthly-guide-list"></div></details>
+      <details class="converter"><summary><span data-i18n="Convert a Gregorian date to the Ethiopian calendar">ጎርጎርዮሳዊ ቀንን ወደ ኢትዮጵያ ቀን ቀይር</span> <span aria-hidden="true">＋</span></summary><div class="converter-content"><label for="convert-date"><span data-i18n="Gregorian date">ጎርጎርዮሳዊ ቀን</span><input id="convert-date" type="date" min="1900-01-01" max="2200-12-31"></label><output id="conversion-result" for="convert-date" aria-live="polite"><span data-i18n="Choose a date to see its Ethiopian equivalent.">አቻውን የኢትዮጵያ ቀን ለማየት ቀን ይምረጡ።</span></output></div></details>
+    </div></section>
+
+    <section class="section container" id="learn" aria-labelledby="learn-title"><div class="section-heading"><div><p class="eyebrow"><span data-i18n="Our roots, our story">መሠረታችንና ታሪካችን</span></p><h2 id="learn-title"><span data-i18n="Understand the faith.">እምነትን ይወቁ።</span><br><em><span data-i18n="Discover the heritage.">ቅርሳችንን ያስሱ።</span></em></h2></div><p><span data-i18n="Explore the Church’s history and its place">የቤተ ክርስቲያንን ታሪክና ግንኙነት</span><br><span data-i18n="within the Oriental Orthodox family.">በኦሪየንታል ኦርቶዶክስ ቤተሰብ ውስጥ ይወቁ።</span></p></div><div class="learn-grid">
+      <button class="learn-card featured" data-article="ethiopia"><span class="article-label"><span data-i18n="01 / Ethiopian church history">01 / የኢትዮጵያ ቤተ ክርስቲያን ታሪክ</span></span><span class="history-art" aria-hidden="true"><span>✣</span></span><span class="learn-title"><span data-i18n="A faith carried">ከትውልድ ወደ ትውልድ</span><br><span data-i18n="through generations.">የተላለፈ እምነት።</span></span><span class="learn-description"><span data-i18n="A starting point for the story of Christianity in Ethiopia.">የክርስትናን ታሪክ በኢትዮጵያ ለማወቅ መነሻ።</span></span><span class="article-link"><span data-i18n="Explore the history">ታሪኩን ያስሱ</span> <span>↗</span></span></button>
+      <div class="learn-stack"><button class="learn-card" data-article="oriental"><span class="article-label"><span data-i18n="02 / The wider church">02 / ሰፊው የቤተ ክርስቲያን ቤተሰብ</span></span><span class="learn-title"><span data-i18n="One Oriental Orthodox family.">አንድ የኦሪየንታል ኦርቶዶክስ ቤተሰብ።</span></span><span class="learn-description"><span data-i18n="Meet the ancient churches connected by a shared faith.">በጋራ እምነት የተሳሰሩትን ጥንታዊ አብያተ ክርስቲያናት ይወቁ።</span></span><span class="article-link"><span data-i18n="Meet the church family">የቤተ ክርስቲያንን ቤተሰብ ይወቁ</span> <span>↗</span></span></button><button class="learn-card" data-article="liturgy"><span class="article-label"><span data-i18n="03 / A living tradition">03 / ሕያው ትውፊት</span></span><span class="learn-title"><span data-i18n="Understanding the Divine Liturgy.">ሥርዓተ ቅዳሴን መረዳት።</span></span><span class="learn-description"><span data-i18n="An introduction to the structure and language of worship.">ስለ አምልኮ ሥርዓትና ቋንቋ መግቢያ።</span></span><span class="article-link"><span data-i18n="Begin learning">መማር ይጀምሩ</span> <span>↗</span></span></button></div>
+    </div></section>
+
+    <section class="community-band container" id="about"><div><p class="eyebrow"><span data-i18n="Built with care, together">በጋራ፣ በጥንቃቄ የሚገነባ</span></p><h2><span data-i18n="A shared home.">የጋራ መገናኛ።</span><br><span data-i18n="A growing community.">እያደገ ያለ ማኅበረሰብ።</span></h2><p><span data-i18n="We’re beginning with the essentials: prayer, the calendar, and our shared history. Every addition starts with a trustworthy source.">በመሠረታዊ አገልግሎቶች እንጀምራለን፦ በጸሎት፣ በቀን መቁጠሪያና በጋራ ታሪካችን። እያንዳንዱ ይዘት ከታመነ ምንጭ ይነሳል።</span></p></div><div class="community-side"><a class="team-link" href="about.html"><span data-i18n="Meet the team">የፕሮጀክቱን ቡድን ይተዋወቁ</span> ↗</a><span class="community-symbol" aria-hidden="true">✣</span><button class="button button-light" id="about-button"><span data-i18n="About this project">ስለዚህ ፕሮጀክት</span> <span aria-hidden="true">↗</span></button><small><span data-i18n="Independent community project · Early preview">ገለልተኛ የማኅበረሰብ ፕሮጀክት · የመጀመሪያ ቅድመ እይታ</span></small></div></section>
+  </main>
+  <footer class="container site-footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✣</span><span><span data-i18n="Tewahedo">ተዋሕዶ</span><small><span data-i18n="Faith, carried together.">በእምነት አንድ ሆነን።</span></small></span></a><p><span data-i18n="A community resource in the making.">እያደገ ያለ የማኅበረሰብ የእውቀት ምንጭ።</span><br><span data-i18n="Not an official Church publication.">ይፋዊ የቤተ ክርስቲያን ህትመት አይደለም።</span></p><div><a href="#library"><span data-i18n="Library">ቤተ መጻሕፍት</span></a><a href="#calendar"><span data-i18n="Calendar">የቀን መቁጠሪያ</span></a><button class="footer-button" id="sources-button"><span data-i18n="Sources &amp; editorial care ↗">ምንጮችና የይዘት ግምገማ ↗</span></button></div><small>© <span id="year"></span> <span data-i18n="Tewahedo · Theme inspired by CommunityPro">ተዋሕዶ · የንድፍ መነሻ፦ CommunityPro</span></small></footer>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span id="dialog-eyebrow" class="eyebrow"></span><button id="close-dialog" class="icon-button" aria-label="ዝርዝሩን ዝጋ" data-i18n-aria-label="Close details">×</button></div><div id="dialog-content"></div></dialog>
+  <noscript><p class="noscript-note"><span data-i18n="Enable JavaScript for the library and calendar. You can still explore the">ቤተ መጻሕፍቱንና የቀን መቁጠሪያውን ለመጠቀም JavaScript ያብሩ። በተጨማሪ ይህን ይመልከቱ፦</span> <a href="https://www.ethiopianorthodox.org/english/indexenglish.html"><span data-i18n="reference collection">የማጣቀሻ ስብስብ</span></a>.</p></noscript>
+</body>
+</html>

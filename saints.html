@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="am" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#213f38" />
+    <meta
+      name="description"
+      content="የኢትዮጵያ ኦርቶዶክስ ጸሎቶችን፣ የኢትዮጵያ የቀን መቁጠሪያንና የኦሪየንታል ኦርቶዶክስ ታሪክን ያስሱ። እያደገ ያለ የማኅበረሰብ ቤተ መጻሕፍት።"
+      data-i18n-content="Explore Ethiopian Orthodox prayers, the Ethiopian calendar, and the history of the Oriental Orthodox Church. A community library in the making."
+    />
+    <title data-i18n="Saints | Tewahedo">ቅዱሳን | ተዋሕዶ</title>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="calendar.js" defer></script>
+    <script src="observances.js" defer></script>
+    <script src="artworks.js" defer></script>
+    <script src="amharic.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="pages.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main"><span data-i18n="Skip to content">ወደ ዋናው ይዘት ይሂዱ</span></a>
+    <div class="announcement">
+      <span data-i18n="Rooted in faith. Connected in community.">በእምነት የጸናን፣ በማኅበረሰብ የተሳሰርን።</span>
+      <span><span data-i18n="A new home for our shared tradition.">ለጋራ ትውፊታችን አዲስ መገናኛ።</span></span>
+    </div>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html#home" aria-label="ተዋሕዶ፦ መነሻ ገጽ" data-i18n-aria-label="Tewahedo home"
+          ><span class="brand-mark" aria-hidden="true">✣</span
+          ><span><span data-i18n="Tewahedo">ተዋሕዶ</span><small lang="am">ተዋሕዶ</small></span></a
+        >
+        <button
+          class="menu-button icon-button"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="የመምረጫ ዝርዝሩን ክፈት"
+          data-i18n-aria-label="Open navigation"
+        >
+          ☰
+        </button>
+        <nav id="main-nav" aria-label="ዋና መምረጫ" data-i18n-aria-label="Main navigation">
+          <a href="index.html#home"><span data-i18n="Home">መነሻ</span></a
+          ><a href="index.html#library"><span data-i18n="Prayers &amp; books">ጸሎቶችና መጻሕፍት</span></a
+          ><a href="index.html#calendar"><span data-i18n="Calendar">የቀን መቁጠሪያ</span></a
+          ><a href="index.html#learn"><span data-i18n="History &amp; faith">ታሪክና እምነት</span></a>
+          <a href="about.html"><span data-i18n="About">ስለ እኛ</span></a>
+          <a class="active" aria-current="page" href="saints.html"><span data-i18n="Saints">ቅዱሳን</span></a>
+          <a href="contact.html"><span data-i18n="Contact">ያግኙን</span></a>
+        </nav>
+        <label class="language-control"
+          ><span class="sr-only"><span data-i18n="Language">ቋንቋ</span></span
+          ><select id="site-language" aria-label="ቋንቋ" data-i18n-aria-label="Language">
+            <option value="am" lang="am" translate="no">አማርኛ</option>
+            <option value="en" lang="en" translate="no">English</option>
+          </select></label
+        >
+      </div>
+    </header>
+
+    <main id="main" class="container inner-page">
+      <p class="eyebrow"><span data-i18n="Saints">ቅዱሳን</span></p>
+      <h1><span data-i18n="Monthly commemorations">ወርኃዊ መታሰቢያዎች</span></h1>
+      <p>
+        <span
+          data-i18n="Choose a day to see its artwork and sources in the calendar. These commemorations repeat in the twelve regular Ethiopian months. During Pagume the links open Meskerem."
+          >ሥዕሎችንና ምንጮችን ለማየት ቀን ይምረጡ። እነዚህ መታሰቢያዎች በአሥራ ሁለቱ ወራት ይደገማሉ። በጳጉሜን ወቅት አገናኞቹ መስከረምን ይከፍታሉ።</span
+        >
+      </p>
+      <label class="lookup"
+        ><span data-i18n="Find a name or day">በስም ወይም በቀን ይፈልጉ</span><input id="lookup" type="search"
+      /></label>
+      <p id="empty" role="status" hidden>
+        <span data-i18n="No matching days. Try another name.">ተዛማጅ ቀን አልተገኘም። ሌላ ስም ይሞክሩ።</span>
+      </p>
+      <ol class="saints-index">
+        <li>
+          <a href="index.html?day=1#calendar"
+            ><b>01</b><span data-i18n="Lideta · Nativity of Saint Mary">ልደታ ለማርያም</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=2#calendar"
+            ><b>02</b><span data-i18n="Saint Thaddeus">ቅዱስ ታዴዎስ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=3#calendar"
+            ><b>03</b><span data-i18n="Ba’eta · Presentation of Saint Mary">በዓታ ለማርያም</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=4#calendar"
+            ><b>04</b><span data-i18n="Saint John the Apostle">ቅዱስ ዮሐንስ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=5#calendar"
+            ><b>05</b><span data-i18n="Abune Gebre Menfes Kidus · Abo">አቡነ ገብረ መንፈስ ቅዱስ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=6#calendar"
+            ><b>06</b><span data-i18n="Our Lady of Qusquam">ቁስቋም ማርያም</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=7#calendar"
+            ><b>07</b><span data-i18n="The Holy Trinity">ቅድስት ሥላሴ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=8#calendar"
+            ><b>08</b><span data-i18n="Abune Kiros">አቡነ ኪሮስ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=9#calendar"
+            ><b>09</b><span data-i18n="The 318 Fathers of Nicaea">፫፻፲፰ ሊቃውንት</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=10#calendar"
+            ><b>10</b><span data-i18n="The Holy Cross · Kidus Meskel">ቅዱስ መስቀል</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=11#calendar"
+            ><b>11</b><span data-i18n="Saints Hanna and Joachim">ቅድስት ሐና ወኢያቄም</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=12#calendar"
+            ><b>12</b><span data-i18n="Saint Michael the Archangel">ቅዱስ ሚካኤል</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=13#calendar"
+            ><b>13</b><span data-i18n="God the Father · Egziabher Ab">እግዚአብሔር አብ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=14#calendar"
+            ><b>14</b><span data-i18n="Abune Aregawi">አቡነ አረጋዊ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=15#calendar"
+            ><b>15</b><span data-i18n="Saints Kirkos and Iyalota">ቅዱስ ቂርቆስ ወኢየሉጣ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=16#calendar"
+            ><b>16</b><span data-i18n="Kidane Mehret · Covenant of Mercy">ኪዳነ ምሕረት</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=17#calendar"
+            ><b>17</b><span data-i18n="Saint Stephen · Estifanos">ቅዱስ እስጢፋኖስ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=18#calendar"
+            ><b>18</b><span data-i18n="Abune Ewostatewos">አቡነ ኤዎስጣቴዎስ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=19#calendar"
+            ><b>19</b><span data-i18n="Saint Gabriel the Archangel">ቅዱስ ገብርኤል</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=20#calendar"
+            ><b>20</b><span data-i18n="Elisha the Prophet">ቅዱስ ኤልሳዕ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=21#calendar"
+            ><b>21</b><span data-i18n="The Holy Virgin Mary, Mother of God">ቅድስት ማርያም</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=22#calendar"
+            ><b>22</b><span data-i18n="Saint Uriel the Archangel">ቅዱስ ዑራኤል</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=23#calendar"
+            ><b>23</b><span data-i18n="Saint George · Giorgis">ቅዱስ ጊዮርጊስ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=24#calendar"
+            ><b>24</b><span data-i18n="Abune Tekle Haymanot">አቡነ ተክለ ሃይማኖት</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=25#calendar"
+            ><b>25</b><span data-i18n="Saint Mercurius · Merkorios">ቅዱስ መርቆሬዎስ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=26#calendar"
+            ><b>26</b><span data-i18n="Saint Joseph, Guardian of the Virgin">ቅዱስ ዮሴፍ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=27#calendar"
+            ><b>27</b><span data-i18n="Medhane Alem · Saviour of the World">መድኃኔዓለም</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=28#calendar"
+            ><b>28</b><span data-i18n="Emmanuel · Amanuel">አማኑኤል</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=29#calendar"
+            ><b>29</b><span data-i18n="Bale Wold · Feast of God the Son">በዓለ ወልድ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href="index.html?day=30#calendar"
+            ><b>30</b><span data-i18n="Saint Mark the Evangelist">ቅዱስ ማርቆስ</span><span aria-hidden="true">↗</span></a
+          >
+        </li>
+      </ol>
+    </main>
+    <footer class="container site-footer">
+      <a class="brand" href="index.html#home">✣ <span data-i18n="Tewahedo">ተዋሕዶ</span></a>
+      <p><span data-i18n="Independent community project">ገለልተኛ የማኅበረሰብ ፕሮጀክት</span></p>
+      <div>
+        <a href="about.html"><span data-i18n="About">ስለ እኛ</span></a
+        ><a href="contact.html"><span data-i18n="Contact">ያግኙን</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

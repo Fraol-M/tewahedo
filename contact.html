@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="am" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#213f38" />
+    <meta
+      name="description"
+      content="የኢትዮጵያ ኦርቶዶክስ ጸሎቶችን፣ የኢትዮጵያ የቀን መቁጠሪያንና የኦሪየንታል ኦርቶዶክስ ታሪክን ያስሱ። እያደገ ያለ የማኅበረሰብ ቤተ መጻሕፍት።"
+      data-i18n-content="Explore Ethiopian Orthodox prayers, the Ethiopian calendar, and the history of the Oriental Orthodox Church. A community library in the making."
+    />
+    <title data-i18n="Contact | Tewahedo">ያግኙን | ተዋሕዶ</title>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="calendar.js" defer></script>
+    <script src="observances.js" defer></script>
+    <script src="artworks.js" defer></script>
+    <script src="amharic.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="pages.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main"><span data-i18n="Skip to content">ወደ ዋናው ይዘት ይሂዱ</span></a>
+    <div class="announcement">
+      <span data-i18n="Rooted in faith. Connected in community.">በእምነት የጸናን፣ በማኅበረሰብ የተሳሰርን።</span>
+      <span><span data-i18n="A new home for our shared tradition.">ለጋራ ትውፊታችን አዲስ መገናኛ።</span></span>
+    </div>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html#home" aria-label="ተዋሕዶ፦ መነሻ ገጽ" data-i18n-aria-label="Tewahedo home"
+          ><span class="brand-mark" aria-hidden="true">✣</span
+          ><span><span data-i18n="Tewahedo">ተዋሕዶ</span><small lang="am">ተዋሕዶ</small></span></a
+        >
+        <button
+          class="menu-button icon-button"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="የመምረጫ ዝርዝሩን ክፈት"
+          data-i18n-aria-label="Open navigation"
+        >
+          ☰
+        </button>
+        <nav id="main-nav" aria-label="ዋና መምረጫ" data-i18n-aria-label="Main navigation">
+          <a href="index.html#home"><span data-i18n="Home">መነሻ</span></a
+          ><a href="index.html#library"><span data-i18n="Prayers &amp; books">ጸሎቶችና መጻሕፍት</span></a
+          ><a href="index.html#calendar"><span data-i18n="Calendar">የቀን መቁጠሪያ</span></a
+          ><a href="index.html#learn"><span data-i18n="History &amp; faith">ታሪክና እምነት</span></a>
+          <a href="about.html"><span data-i18n="About">ስለ እኛ</span></a>
+          <a href="saints.html"><span data-i18n="Saints">ቅዱሳን</span></a>
+          <a class="active" aria-current="page" href="contact.html"><span data-i18n="Contact">ያግኙን</span></a>
+        </nav>
+        <label class="language-control"
+          ><span class="sr-only"><span data-i18n="Language">ቋንቋ</span></span
+          ><select id="site-language" aria-label="ቋንቋ" data-i18n-aria-label="Language">
+            <option value="am" lang="am" translate="no">አማርኛ</option>
+            <option value="en" lang="en" translate="no">English</option>
+          </select></label
+        >
+      </div>
+    </header>
+
+    <main id="main" class="container inner-page">
+      <div class="split">
+        <section>
+          <p class="eyebrow"><span data-i18n="Contact">ያግኙን</span></p>
+          <h1><span data-i18n="Share a correction or idea">አስተያየት ወይም እርማት ያቅርቡ</span></h1>
+          <p>
+            <span
+              data-i18n="For a calendar correction, include the Ethiopian date and the source you used. For a book suggestion, include the title and edition."
+              >ለቀን መቁጠሪያ እርማት የኢትዮጵያን ቀንና የተጠቀሙበትን ምንጭ ይጥቀሱ። ለመጽሐፍ ጥቆማ ርዕሱንና እትሙን ያካትቱ።</span
+            >
+          </p>
+          <h2><span data-i18n="How to share your draft">መልእክትዎን እንዴት ያጋራሉ?</span></h2>
+          <p>
+            <span
+              data-i18n="The team has no public email address yet. Copy your draft to share in person or choose a recipient in your email app. This page does not send or store messages."
+              >ቡድኑ ለጊዜው ይፋዊ የኢሜይል አድራሻ የለውም። መልእክትዎን ቀድተው በአካል ያጋሩ ወይም በኢሜይል መተግበሪያዎ ተቀባይ ይምረጡ። ይህ ገጽ መልእክቶችን አይልክም፣
+              አያስቀምጥም።</span
+            >
+          </p>
+        </section>
+        <form class="paper-card" id="draft">
+          <label for="subject"><span data-i18n="Subject">ርዕስ</span></label
+          ><input id="subject" required maxlength="90" pattern=".*\S.*" />
+          <label for="message"><span data-i18n="Message">መልእክት</span></label
+          ><textarea id="message" required maxlength="1200" rows="7"></textarea>
+          <div class="draft-buttons">
+            <button class="button button-primary" type="submit"><span data-i18n="Open email draft">የኢሜይል ረቂቅ ይክፈቱ</span> ↗</button
+            ><button class="text-link" id="copy" type="button"><span data-i18n="Copy draft">ረቂቁን ይቅዱ</span></button>
+          </div>
+          <p role="status" id="status"></p>
+        </form>
+      </div>
+    </main>
+    <footer class="container site-footer">
+      <a class="brand" href="index.html#home">✣ <span data-i18n="Tewahedo">ተዋሕዶ</span></a>
+      <p><span data-i18n="Independent community project">ገለልተኛ የማኅበረሰብ ፕሮጀክት</span></p>
+      <div>
+        <a href="about.html"><span data-i18n="About">ስለ እኛ</span></a
+        ><a href="contact.html"><span data-i18n="Contact">ያግኙን</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
