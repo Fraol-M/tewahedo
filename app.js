@@ -24,16 +24,12 @@
   };
   const books = [
     {id:'weddase', title:'Weddase Mariam', amharic:'ውዳሴ ማርያም', category:'prayer', tag:'Daily prayer', color:'', description:'The praises of Saint Mary, arranged for the days of the week.', cover:'THE PRAISES OF MARY',
-      introduction: "Choose a weekday on the parish page, then open the prayer in your preferred language. The scanned book is a separate edition.",
       sources: ["prayers", "wScan"]},
     {id:'kidase', title:'The Divine Liturgy', amharic:'ሥርዓተ ቅዳሴ', category:'liturgy', tag:'Worship & liturgy', color:'burgundy', description:'The Liturgy of the Apostles and the collection of fourteen anaphoras.', cover:'THE DIVINE LITURGY',
-      introduction: "The first PDF follows the Liturgy of the Apostles. The English volume includes the preparatory service and all fourteen anaphoras.",
       sources: ["apostles", "fullLiturgy", "liturgy"]},
     {id:'daily', title:'Daily Prayers', amharic:'ጸሎት ዘዘወትር', category:'prayer', tag:'Daily prayer', color:'ochre', description:'Daily prayers in Ge’ez, Amharic and English.', cover:'DAILY PRAYERS',
-      introduction: "Open the daily prayer on the Abune Teklehaymanot parish website and choose Ge’ez, Amharic or English from the contents.",
       sources: ["daily"]},
     {id:'senkessar', title:'Senkessar', amharic:'ስንክሳር', category:'saints', tag:'Lives of the saints', color:'sage', description:'Discover the saints remembered throughout the Church year.', cover:'LIVES OF THE SAINTS',
-      introduction: "Choose an Ethiopian month for the Ge’ez and Amharic PDF, or open the full year in English.",
       sources: ["saints"]},
   ];
 
@@ -55,29 +51,79 @@
 ];
   const volumeUrl = index => 'https://www.ethiopianorthodox.org/amharic/holybooks/metsehafe%20senkesar/geeze-amharic/' + monthFiles[index];
 
-  function monthlyVolumes() {
-    return '<div class="volume-list">' + L.months.map((month,index) =>
-      `<a href="${volumeUrl(index)}" target="_blank" rel="noopener noreferrer">${month} ↗</a>`
-    ).join('') + '</div>';
+  // The reading frame is created only when someone opens a book.
+  function editionsFor(book) {
+    const choices = book.sources.map(key => ({ key, ...SOURCES[key] }));
+    if (book.id === 'senkessar') {
+      choices.unshift(...L.months.map((month, i) => ({
+        key: 'month-' + i,
+        title: month + ' · ' + L.t('Ge’ez and Amharic (PDF)'),
+        url: volumeUrl(i)
+      })));
+    }
+    return choices;
   }
 
-  function readingLink(book) {
-    let href = SOURCES[book.sources[0]].url;
-    let label = 'Read prayer';
-    if (book.id === 'kidase') {
-      href = SOURCES[L.language === 'am' ? 'apostles' : 'fullLiturgy'].url;
-      label = L.language === 'am' ? 'Liturgy of the Apostles (PDF)' : 'Read all 14 anaphoras (PDF)';
-    } else if (book.id === 'senkessar') {
-      if (L.language === 'am' && C.supported) {
-        const index = C.parts(C.civilToday()).month - 1;
-        href = volumeUrl(index);
-        label = L.months[index] + ' (PDF)';
-      } else if (L.language === 'am') {
-        href = SOURCES.monthIndex.url;
-        label = 'Choose a month';
-      } else label = 'Read the Synaxarium (PDF)';
+  function initialEdition(book) {
+    if (book.id === 'senkessar') {
+      if (L.language === 'en') return 'saints';
+      return 'month-' + (C.supported ? C.parts(C.civilToday()).month - 1 : 0);
     }
-    return `<a class="read-text" href="${href}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
+    if (book.id === 'kidase' && L.language === 'en') return 'fullLiturgy';
+    return book.sources[0];
+  }
+
+  function openReader(book) {
+    const choices = editionsFor(book);
+    dialog.classList.add('reader');
+    openDialog('Library', `
+      <div class="reader-controls">
+        <h2 id="dialog-title">${book.title}</h2>
+        <label for="edition" class="sr-only">Reading options</label>
+        <select id="edition"></select>
+        <button type="button" id="expand-reader" aria-pressed="false">Expand</button>
+      </div>
+      <div class="reading-area"></div>
+      <div class="reader-bottom">
+        <span id="reader-status" role="status"></span>
+        <a id="reader-source" target="_blank" rel="noopener noreferrer">Original source ↗</a>
+      </div>`);
+    const select = $('#edition');
+    choices.forEach(choice => select.add(new Option(L.t(choice.title), choice.key)));
+    select.value = initialEdition(book);
+    const area = $('.reading-area');
+    const status = $('#reader-status');
+    const expand = $('#expand-reader');
+    expand.onclick = () => {
+      const expanded = dialog.classList.toggle('expanded');
+      expand.setAttribute('aria-pressed', String(expanded));
+      expand.textContent = L.t(expanded ? 'Restore' : 'Expand');
+    };
+    function displayEdition() {
+      const item = choices[select.selectedIndex];
+      const pdf = item.url.endsWith('.pdf');
+      const frame = document.createElement('iframe');
+      frame.title = select.selectedOptions[0].text;
+      frame.referrerPolicy = 'no-referrer';
+      // Parish pages need their own scripts for day and language controls.
+      // A sandboxed frame cannot run the browser's built-in PDF viewer.
+      if (!pdf) frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      const fragment = pdf ? '#view=FitH' : item.key === 'prayers' ? '#list' :
+        item.key === 'daily' ? (L.language === 'am' ? '#Amharic' : '#English') : '';
+      const source = $('#reader-source');
+      source.href = item.url;
+      status.textContent = L.t('Loading…');
+      frame.addEventListener('load', () => {
+        if (!frame.isConnected) return;
+        status.textContent = pdf ? L.t('Large PDFs may take time to load.') :
+          item.key === 'daily' ? L.t('Tap + beside your language to read.') :
+          item.key === 'prayers' ? L.t('Choose a weekday in the prayer text.') : new URL(item.url).hostname;
+      });
+      frame.src = item.url + fragment;
+      area.replaceChildren(frame);
+    }
+    select.onchange = displayEdition;
+    displayEdition();
   }
 
   const articles = {
@@ -146,7 +192,7 @@
   function renderBooks() {
     const query = $('#book-search').value.trim().normalize('NFC').toLocaleLowerCase();
     const visible = books.filter(book => (filter === 'all' || (filter === 'saved' ? saved.has(book.id) : filter === book.category)) && `${book.title} ${book.amharic} ${book.description} ${L.t(book.title)} ${L.t(book.description)} ${L.t(book.tag)} ${book.id === 'daily' ? 'ጸሎተ ዘወትር የዘወትር ጸሎት Tselote Zewetir' : book.id === 'kidase' ? 'Kidase Qidase' : book.id === 'weddase' ? 'Wedase Wudase Maryam' : book.id === 'senkessar' ? 'Synaxarium Sinksar Senksar' : ''}`.normalize('NFC').toLocaleLowerCase().includes(query));
-    $('#book-grid').innerHTML = visible.length ? visible.map(book => `<article class="book-card"><div class="book-visual"><button class="save-button" data-save="${book.id}" aria-label="Save ${book.title}" aria-pressed="${saved.has(book.id)}">${saved.has(book.id) ? '▣' : '▢'}</button><button class="book-open" data-book="${book.id}" aria-label="Explore ${book.title}"><span class="book-cover ${book.color}" aria-hidden="true"><span class="cover-cross">✣</span><span class="cover-amharic" lang="am">${book.amharic}</span><span class="cover-english">${book.cover}</span></span></button></div><p class="book-meta">${book.tag}</p><h3>${book.title}</h3><p class="book-description">${book.description}</p>${readingLink(book)}<button class="book-detail" data-book="${book.id}">Reading options <span aria-hidden="true">›</span></button></article>`).join('') : `<p class="empty-state">${filter === 'saved' && !saved.size ? 'Your saved books will appear here. Use the square bookmark button on a book to save it.' : 'No books match. Try another title or category.'}</p>`;
+    $('#book-grid').innerHTML = visible.length ? visible.map(book => `<article class="book-card"><div class="book-visual"><button class="save-button" data-save="${book.id}" aria-label="Save ${book.title}" aria-pressed="${saved.has(book.id)}">${saved.has(book.id) ? '▣' : '▢'}</button><button class="book-open" data-book="${book.id}" aria-label="Explore ${book.title}"><span class="book-cover ${book.color}" aria-hidden="true"><span class="cover-cross">✣</span><span class="cover-amharic" lang="am">${book.amharic}</span><span class="cover-english">${book.cover}</span></span></button></div><p class="book-meta">${book.tag}</p><h3>${book.title}</h3><p class="book-description">${book.description}</p><button type="button" class="read-text" data-book="${book.id}">Read here <span aria-hidden="true">›</span></button></article>`).join('') : `<p class="empty-state">${filter === 'saved' && !saved.size ? 'Your saved books will appear here. Use the square bookmark button on a book to save it.' : 'No books match. Try another title or category.'}</p>`;
     $('#saved-count').textContent = saved.size;
     $('#book-results').textContent = `${visible.length} ${visible.length === 1 ? 'book' : 'books'}${query ? ` matching “${$('#book-search').value.trim()}”` : ' in this collection'}`;
     L.localize($('#book-grid'));
@@ -174,9 +220,7 @@
     const openButton = event.target.closest('[data-book]');
     if (openButton) {
       const book = books.find(item => item.id === openButton.dataset.book);
-      openDialog(book.tag, `<p class="dialog-amharic" lang="am">${book.amharic}</p><h2 id="dialog-title">${book.title}</h2><p>${book.introduction}</p>
-        ${book.id === 'senkessar' ? monthlyVolumes() : ''}
-        ${sourceLinks(book.sources)}`);
+      openReader(book);
     }
   });
 
@@ -196,7 +240,12 @@
     const rect = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
   });
-  dialog.addEventListener('close', () => { dialog.classList.remove('artwork-dialog'); if (dialogOpener?.isConnected) dialogOpener.focus(); });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    dialog.classList.remove('artwork-dialog', 'reader', 'expanded');
+    $('#dialog-content').replaceChildren();
+    if (dialogOpener?.isConnected) dialogOpener.focus();
+  });
   document.querySelectorAll('[data-article]').forEach(button => button.addEventListener('click', () => {
     const article = articles[button.dataset.article];
     openDialog(article.eyebrow, `<h2 id="dialog-title">${article.title}</h2>${article.paragraphs.map(p => `<p>${p}</p>`).join('')}<h3>Continue reading</h3>${sourceLinks(article.sources)}<p class="dialog-status">Introductory community guide · Further theological and historical review is planned.</p>`);

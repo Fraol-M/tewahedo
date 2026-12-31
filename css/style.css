@@ -2458,17 +2458,58 @@ html[lang="am"] .editorial-note {
 }
 .read-text:hover { background: #35624b; }
 .book-detail { font-size: 12px; min-height: 40px; }
-.volume-list {
+
+.book-card { display: flex; flex-direction: column; }
+.book-description { margin-bottom: 16px; }
+.read-text { margin-top: auto; width: 100%; }
+dialog.reader {
+  width: min(1140px, 96vw);
+  height: 94dvh;
+  max-height: 100dvh;
+  max-width: 100vw;
+  padding: 0;
+  overflow: hidden;
+}
+dialog.reader[open] { display: flex; flex-direction: column; }
+.reader .dialog-top { margin: 0; padding: 6px 18px 0; }
+.reader .dialog-top .icon-button { width: 40px; height: 40px; }
+.reader #dialog-content {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
-  gap: 8px;
-  margin-top: 18px;
+  grid-template-rows: auto minmax(0,1fr) auto;
 }
-.volume-list a {
-  padding: 11px 8px;
-  text-align: center;
-  background: #ebeede;
-  border-radius: 5px;
-  font-size: 13px;
+.reader-controls, .reader-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px 12px;
 }
-.volume-list a:hover { background: #dce4ca; }
+.reader #dialog-content h2 { margin: 0 auto 0 0; font-size: 24px; letter-spacing: normal; }
+.reader-controls select, #expand-reader {
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #b6bba9;
+  padding: 9px 12px;
+  border-radius: 6px;
+  min-height: 42px;
+  font-size: 14px;
+}
+.reader-controls select { max-width: 54%; min-width: 0; text-overflow: ellipsis; }
+.reader-controls select:only-of-type:has(option:only-child) { display: none; }
+#expand-reader:hover { background: var(--pale); }
+.reading-area { min-width: 0; background: #edeadf; }
+.reading-area iframe { display: block; width: 100%; height: 100%; border: 0; }
+.reader-bottom { font-size: 12px; padding-block: 10px; }
+.reader-bottom a { flex-shrink: 0; text-decoration: underline; text-underline-offset: 3px; }
+dialog.reader.expanded { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+@media (max-width: 760px), (max-height: 520px) {
+  dialog.reader { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .reader .dialog-top { position: absolute; right: 6px; top: 0; padding: 0; }
+  .reader .dialog-top .eyebrow, #expand-reader { display: none; }
+  .reader-controls { display: block; padding: 8px 12px; }
+  .reader #dialog-content h2 { font-size: 19px; padding-right: 42px; line-height: 28px; }
+  .reader-controls select { width: 100%; max-width: 100%; margin-top: 6px; font-size: 16px; }
+  .reader-bottom { padding: 8px 12px max(8px, env(safe-area-inset-bottom)); font-size: 11px; }
+}

@@ -301,6 +301,18 @@ Object.assign(globalThis.TewahedoAmharic, {
   "Liturgy of the Apostles (PDF)": "ቅዳሴ ዘሐዋርያት (PDF)",
   "Choose a month": "ወር ይምረጡ",
   "Read the texts": "መጻሕፍቱን ያንብቡ",
-  "Links open the source in a new tab. Select a cover for languages, editions and monthly volumes.": "አገናኞቹ ጽሑፎቹን በአዲስ ትር ይከፍታሉ። ቋንቋ፣ እትም ወይም ወር ለመምረጥ የመጽሐፉን ሽፋን ይጫኑ።",
   "We compare parish calendars and credit the artwork beside each entry. The library links to prayer texts and scans hosted by churches and reference libraries.": "የአጥቢያ አብያተ ክርስቲያናትን የቀን መቁጠሪያዎች እናነጻጽራለን። የእያንዳንዱን ሥዕል ምንጭ እንጠቅሳለን። ቤተ መጻሕፍቱ በአብያተ ክርስቲያናትና በቤተ መጻሕፍት ድረ ገጾች ላይ ወደሚገኙ ጸሎቶችና የመጻሕፍት ቅጂዎች ይመራል።"
+});
+
+Object.assign(globalThis.TewahedoAmharic, {
+  "Choose a cover to read here. Switch editions or months at the top of the reader.": "እዚሁ ለማንበብ የመጽሐፉን ሽፋን ይምረጡ። እትሙን ወይም ወሩን ከንባብ ገጹ አናት ላይ መቀየር ይችላሉ።",
+  "Read here": "እዚሁ ያንብቡ",
+  "Ge’ez and Amharic (PDF)": "ግዕዝና አማርኛ (PDF)",
+  "Expand": "አስፋ",
+  "Restore": "መልስ",
+  "Original source": "ዋናው ምንጭ",
+  "Loading…": "በመጫን ላይ…",
+  "Large PDFs may take time to load.": "ትልልቅ ፋይሎች ለመከፈት ጊዜ ሊወስዱ ይችላሉ።",
+  "Tap + beside your language to read.": "ለማንበብ ከቋንቋዎ አጠገብ ያለውን + ይጫኑ።",
+  "Choose a weekday in the prayer text.": "ከጸሎቱ ገጽ ላይ የሳምንቱን ቀን ይምረጡ።"
 });
