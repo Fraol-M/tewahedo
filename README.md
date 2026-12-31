@@ -8,7 +8,7 @@ Tewahedo is a bilingual guide to Ethiopian Orthodox prayers, commemorations and 
 
 ## Explore the site
 
-- **Library** — Search four book guides, follow reading references and save favourites in your browser. Full prayer texts await review.
+- **Library** — Open Weddase Mariam by weekday, daily prayers, the Divine Liturgy and the Senkessar. Select a cover to choose an external edition or month. Save favourites in your browser.
 - **Ethiopian calendar** — Convert a Gregorian date, browse monthly commemorations and view credited artwork. The 30-day cycle applies to the twelve regular months. Pagume is handled separately.
 - **Saints** — Search by name or day number. Try [day 23, Saint George](https://fraol-m.github.io/tewahedo/index.html?day=23#calendar).
 - **History** — Read introductions to Ethiopian Christianity, Oriental Orthodoxy and the Divine Liturgy.

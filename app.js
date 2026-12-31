@@ -6,8 +6,13 @@
   const A = globalThis.TewahedoArtworks;
   const L = globalThis.TewahedoI18n;
   const SOURCES = {
-    prayers: {title:'Weddase Mariam · candidate source PDF', url:'https://www.ethiopianorthodox.org/amharic/holybooks/03addiskidanintro.pdf'},
-    liturgy: {title:'Liturgy resources · EthiopianOrthodox.org', url:'https://www.ethiopianorthodox.org/index.html'},
+    prayers: {"title": "Weddase Mariam by weekday · Ge’ez, Amharic and English", "url": "https://teklehaimanotboston.org/wudse-maryam/"},
+    wScan: {"title": "Weddase Mariam · Scanned book (PDF)", "url": "https://www.ethiopianorthodox.org/amharic/holybooks/wedasie%20mariam.pdf"},
+    daily: {"title": "Daily prayers · Ge’ez, Amharic and English", "url": "https://teklehaimanotboston.org/daily-prayer/"},
+    apostles: {"title": "Liturgy of the Apostles · Ge’ez, Amharic and English (PDF)", "url": "https://www.ethiopianorthodox.org/amharic/yezemametsheft/zematarik/KidasehawariatAugust2010.pdf"},
+    fullLiturgy: {"title": "The Liturgy of the Ethiopian Church · 14 anaphoras in English (PDF)", "url": "https://www.ethiopianorthodox.org/amharic/yezemametsheft/zematarik/englishethiopianliturgy.pdf"},
+    liturgy: {"title": "Browse liturgies by service and language", "url": "https://www.ethiopianorthodox.org/amharic/yezemametsheft/tarik.html"},
+    monthIndex: {"title": "Senkessar · Ge’ez and Amharic volumes by month", "url": "https://www.ethiopianorthodox.org/amharic/holybooks/metsehafesenkesar.html"},
     structure: {title:'Literature and liturgical structure', url:'https://www.ethiopianorthodox.org/english/ethiopian/literature.html'},
     saints: {title:'English Synaxarium · parish-hosted PDF', url:'https://stmichaeleotc.org/wp-content/uploads/2022/11/The_Ethiopian_Synaxarium_Full.pdf'},
     calendar: {title:'Religious holidays and calendar', url:'https://www.ethiopianorthodox.org/english/calendar.html'},
@@ -18,11 +23,63 @@
     ...O.sources
   };
   const books = [
-    {id:'weddase', title:'Weddase Mariam', amharic:'ውዳሴ ማርያም', category:'prayer', tag:'Daily prayer', color:'', description:'The praises of Saint Mary, arranged for the days of the week.', cover:'THE PRAISES OF MARY', introduction:'Weddase Mariam is a familiar starting point for daily prayer in the Ethiopian Orthodox tradition. The planned reader will organize the book by weekday, with clearly identified editions and languages.', planned:'Weekday navigation, adjustable text, saved reading position, and parallel languages where reviewed editions are available.', sources:['prayers','mk']},
-    {id:'kidase', title:'The Divine Liturgy', amharic:'ሥርዓተ ቅዳሴ', category:'liturgy', tag:'Worship & liturgy', color:'burgundy', description:'An introduction to Kidase and the order of the service.', cover:'THE DIVINE LITURGY', introduction:'Kidase is the Divine Liturgy of the Ethiopian Orthodox Church. Its structure includes the Synaxis, with scriptural readings, and the Anaphora. The Ethiopian tradition has fourteen anaphoras; this catalogue entry introduces the collection rather than presenting one edition as the whole liturgy.', planned:'A reviewed order of service, clear section navigation, and separate entries for the anaphoras.', sources:['liturgy','structure']},
-    {id:'daily', title:'Daily Prayers', amharic:'ጸሎተ ዘወትር', category:'prayer', tag:'Daily prayer', color:'ochre', description:'A place for the prayers that accompany everyday life.', cover:'DAILY PRAYERS', introduction:'This collection is planned as a companion for everyday prayer. We are identifying a suitable edition and a church reviewer before publishing the text or prescribing a prayer order.', planned:'A clearly sourced prayer collection with reading controls and introductions reviewed by a knowledgeable church contributor.', sources:['mk']},
-    {id:'senkessar', title:'Senkessar', amharic:'ስንክሳር', category:'saints', tag:'Lives of the saints', color:'sage', description:'Discover the saints remembered throughout the Church year.', cover:'LIVES OF THE SAINTS', introduction:'The Senkessar, also known as the Synaxarium, contains accounts of saints and commemorations arranged by the days of the Church year. The planned reader will connect an Ethiopian date to the corresponding reading in an identified edition.', planned:'Daily readings connected to the calendar, with edition details and source references for each entry.', sources:['saints','calendar']}
+    {id:'weddase', title:'Weddase Mariam', amharic:'ውዳሴ ማርያም', category:'prayer', tag:'Daily prayer', color:'', description:'The praises of Saint Mary, arranged for the days of the week.', cover:'THE PRAISES OF MARY',
+      introduction: "Choose a weekday on the parish page, then open the prayer in your preferred language. The scanned book is a separate edition.",
+      sources: ["prayers", "wScan"]},
+    {id:'kidase', title:'The Divine Liturgy', amharic:'ሥርዓተ ቅዳሴ', category:'liturgy', tag:'Worship & liturgy', color:'burgundy', description:'The Liturgy of the Apostles and the collection of fourteen anaphoras.', cover:'THE DIVINE LITURGY',
+      introduction: "The first PDF follows the Liturgy of the Apostles. The English volume includes the preparatory service and all fourteen anaphoras.",
+      sources: ["apostles", "fullLiturgy", "liturgy"]},
+    {id:'daily', title:'Daily Prayers', amharic:'ጸሎት ዘዘወትር', category:'prayer', tag:'Daily prayer', color:'ochre', description:'Daily prayers in Ge’ez, Amharic and English.', cover:'DAILY PRAYERS',
+      introduction: "Open the daily prayer on the Abune Teklehaymanot parish website and choose Ge’ez, Amharic or English from the contents.",
+      sources: ["daily"]},
+    {id:'senkessar', title:'Senkessar', amharic:'ስንክሳር', category:'saints', tag:'Lives of the saints', color:'sage', description:'Discover the saints remembered throughout the Church year.', cover:'LIVES OF THE SAINTS',
+      introduction: "Choose an Ethiopian month for the Ge’ez and Amharic PDF, or open the full year in English.",
+      sources: ["saints"]},
   ];
+
+  // The publisher uses different spellings in the individual PDF filenames.
+  const monthFiles = [
+    "zewerha%20meskerem.pdf",
+    "zewerha%20tikemet.pdf",
+    "zewerha%20hidar.pdf",
+    "zewera%20tahesas.pdf",
+    "zewerha%20tir.pdf",
+    "zewerha%20yekatit.pdf",
+    "zewerha%20megabit.pdf",
+    "zwerha%20miazia.pdf",
+    "zewerha%20ginbot.pdf",
+    "zewerha%20sene.pdf",
+    "zewerha%20hamle.pdf",
+    "zewera%20nehase.pdf",
+    "ze%20pagmen.pdf"
+];
+  const volumeUrl = index => 'https://www.ethiopianorthodox.org/amharic/holybooks/metsehafe%20senkesar/geeze-amharic/' + monthFiles[index];
+
+  function monthlyVolumes() {
+    return '<div class="volume-list">' + L.months.map((month,index) =>
+      `<a href="${volumeUrl(index)}" target="_blank" rel="noopener noreferrer">${month} ↗</a>`
+    ).join('') + '</div>';
+  }
+
+  function readingLink(book) {
+    let href = SOURCES[book.sources[0]].url;
+    let label = 'Read prayer';
+    if (book.id === 'kidase') {
+      href = SOURCES[L.language === 'am' ? 'apostles' : 'fullLiturgy'].url;
+      label = L.language === 'am' ? 'Liturgy of the Apostles (PDF)' : 'Read all 14 anaphoras (PDF)';
+    } else if (book.id === 'senkessar') {
+      if (L.language === 'am' && C.supported) {
+        const index = C.parts(C.civilToday()).month - 1;
+        href = volumeUrl(index);
+        label = L.months[index] + ' (PDF)';
+      } else if (L.language === 'am') {
+        href = SOURCES.monthIndex.url;
+        label = 'Choose a month';
+      } else label = 'Read the Synaxarium (PDF)';
+    }
+    return `<a class="read-text" href="${href}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
+  }
+
   const articles = {
     ethiopia: {eyebrow:'Ethiopian church history', title:'A faith carried through generations.', paragraphs:[
       'The story of the Ethiopian Orthodox Tewahedo Church brings together sacred tradition, the history of the Aksumite kingdom, and centuries of worship, scholarship, and monastic life.',
@@ -88,8 +145,8 @@
   let filter = 'all';
   function renderBooks() {
     const query = $('#book-search').value.trim().normalize('NFC').toLocaleLowerCase();
-    const visible = books.filter(book => (filter === 'all' || (filter === 'saved' ? saved.has(book.id) : filter === book.category)) && `${book.title} ${book.amharic} ${book.description} ${L.t(book.title)} ${L.t(book.description)} ${L.t(book.tag)} ${book.id === 'kidase' ? 'Kidase Qidase' : book.id === 'weddase' ? 'Wedase Wudase Maryam' : book.id === 'senkessar' ? 'Synaxarium Sinksar Senksar' : ''}`.normalize('NFC').toLocaleLowerCase().includes(query));
-    $('#book-grid').innerHTML = visible.length ? visible.map(book => `<article class="book-card"><div class="book-visual"><button class="save-button" data-save="${book.id}" aria-label="Save ${book.title}" aria-pressed="${saved.has(book.id)}">${saved.has(book.id) ? '▣' : '▢'}</button><button class="book-open" data-book="${book.id}" aria-label="Explore ${book.title}"><span class="book-cover ${book.color}" aria-hidden="true"><span class="cover-cross">✣</span><span class="cover-amharic" lang="am">${book.amharic}</span><span class="cover-english">${book.cover}</span></span></button></div><p class="book-meta">${book.tag} · Source guide</p><h3>${book.title}</h3><p class="book-description">${book.description}</p><button class="book-detail" data-book="${book.id}">Explore book <span aria-hidden="true">↗</span></button></article>`).join('') : `<p class="empty-state">${filter === 'saved' && !saved.size ? 'Your saved books will appear here. Use the square bookmark button on a book to save it.' : 'No books match. Try another title or category.'}</p>`;
+    const visible = books.filter(book => (filter === 'all' || (filter === 'saved' ? saved.has(book.id) : filter === book.category)) && `${book.title} ${book.amharic} ${book.description} ${L.t(book.title)} ${L.t(book.description)} ${L.t(book.tag)} ${book.id === 'daily' ? 'ጸሎተ ዘወትር የዘወትር ጸሎት Tselote Zewetir' : book.id === 'kidase' ? 'Kidase Qidase' : book.id === 'weddase' ? 'Wedase Wudase Maryam' : book.id === 'senkessar' ? 'Synaxarium Sinksar Senksar' : ''}`.normalize('NFC').toLocaleLowerCase().includes(query));
+    $('#book-grid').innerHTML = visible.length ? visible.map(book => `<article class="book-card"><div class="book-visual"><button class="save-button" data-save="${book.id}" aria-label="Save ${book.title}" aria-pressed="${saved.has(book.id)}">${saved.has(book.id) ? '▣' : '▢'}</button><button class="book-open" data-book="${book.id}" aria-label="Explore ${book.title}"><span class="book-cover ${book.color}" aria-hidden="true"><span class="cover-cross">✣</span><span class="cover-amharic" lang="am">${book.amharic}</span><span class="cover-english">${book.cover}</span></span></button></div><p class="book-meta">${book.tag}</p><h3>${book.title}</h3><p class="book-description">${book.description}</p>${readingLink(book)}<button class="book-detail" data-book="${book.id}">Reading options <span aria-hidden="true">›</span></button></article>`).join('') : `<p class="empty-state">${filter === 'saved' && !saved.size ? 'Your saved books will appear here. Use the square bookmark button on a book to save it.' : 'No books match. Try another title or category.'}</p>`;
     $('#saved-count').textContent = saved.size;
     $('#book-results').textContent = `${visible.length} ${visible.length === 1 ? 'book' : 'books'}${query ? ` matching “${$('#book-search').value.trim()}”` : ' in this collection'}`;
     L.localize($('#book-grid'));
@@ -117,7 +174,9 @@
     const openButton = event.target.closest('[data-book]');
     if (openButton) {
       const book = books.find(item => item.id === openButton.dataset.book);
-      openDialog(book.tag, `<p class="dialog-amharic" lang="am">${book.amharic}</p><h2 id="dialog-title">${book.title}</h2><p>${book.introduction}</p><h3>Planned reading experience</h3><p>${book.planned}</p><p class="dialog-status">Source guide · Full text is not yet published here. Candidate editions and permission to reproduce them still require review. Cover designs are illustrative, not scans of an edition.</p><h3>Explore the sources</h3>${sourceLinks(book.sources)}`);
+      openDialog(book.tag, `<p class="dialog-amharic" lang="am">${book.amharic}</p><h2 id="dialog-title">${book.title}</h2><p>${book.introduction}</p>
+        ${book.id === 'senkessar' ? monthlyVolumes() : ''}
+        ${sourceLinks(book.sources)}`);
     }
   });
 

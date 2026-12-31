@@ -2444,3 +2444,31 @@ html[lang="am"] .editorial-note {
     font-size: 23px;
   }
 }
+
+.read-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+  font-size: 13px;
+}
+.read-text:hover { background: #35624b; }
+.book-detail { font-size: 12px; min-height: 40px; }
+.volume-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+.volume-list a {
+  padding: 11px 8px;
+  text-align: center;
+  background: #ebeede;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.volume-list a:hover { background: #dce4ca; }

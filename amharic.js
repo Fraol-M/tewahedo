@@ -300,3 +300,27 @@ Object.assign(globalThis.TewahedoAmharic,{
   "Select and copy the draft below.": "ከታች ያለውን ረቂቅ መርጠው ይቅዱ።",
   "Write a message first.": "መጀመሪያ መልእክት ይጻፉ።"
 });
+
+Object.assign(globalThis.TewahedoAmharic, {
+  "Weddase Mariam by weekday · Ge’ez, Amharic and English": "የየዕለቱ ውዳሴ ማርያም · ግዕዝ፣ አማርኛና እንግሊዝኛ",
+  "Weddase Mariam · Scanned book (PDF)": "ውዳሴ ማርያም · የመጽሐፉ ቅጂ (PDF)",
+  "Daily prayers · Ge’ez, Amharic and English": "ጸሎት ዘዘወትር · ግዕዝ፣ አማርኛና እንግሊዝኛ",
+  "Liturgy of the Apostles · Ge’ez, Amharic and English (PDF)": "ቅዳሴ ዘሐዋርያት · ግዕዝ፣ አማርኛና እንግሊዝኛ (PDF)",
+  "The Liturgy of the Ethiopian Church · 14 anaphoras in English (PDF)": "የኢትዮጵያ ቤተ ክርስቲያን ሥርዓተ ቅዳሴ · ፲፬ቱ ቅዳሴዎች በእንግሊዝኛ (PDF)",
+  "Browse liturgies by service and language": "ቅዳሴዎችን በዓይነትና በቋንቋ ይምረጡ",
+  "Senkessar · Ge’ez and Amharic volumes by month": "ስንክሳር · የግዕዝና የአማርኛ እትሞች በወር",
+  "Choose a weekday on the parish page, then open the prayer in your preferred language. The scanned book is a separate edition.": "በአጥቢያው ድረ ገጽ ላይ የሳምንቱን ዕለት ይምረጡ። ከዚያም ጸሎቱን በመረጡት ቋንቋ ይክፈቱ። የመጽሐፉ ቅጂ ሌላ እትም ነው።",
+  "The first PDF follows the Liturgy of the Apostles. The English volume includes the preparatory service and all fourteen anaphoras.": "የመጀመሪያው ፋይል ቅዳሴ ዘሐዋርያትን ይዟል። የእንግሊዝኛው እትም የዝግጅት ሥርዓትንና ዐሥራ አራቱን ቅዳሴዎች ያካትታል።",
+  "Open the daily prayer on the Abune Teklehaymanot parish website and choose Ge’ez, Amharic or English from the contents.": "በአቡነ ተክለ ሃይማኖት አጥቢያ ድረ ገጽ ላይ የዘወትር ጸሎትን ከፍተው ከማውጫው ግዕዝ፣ አማርኛ ወይም እንግሊዝኛ ይምረጡ።",
+  "Choose an Ethiopian month for the Ge’ez and Amharic PDF, or open the full year in English.": "የግዕዝና የአማርኛውን ስንክሳር ለማንበብ ወር ይምረጡ። የዓመቱን ሙሉ ስንክሳር በእንግሊዝኛም ማንበብ ይችላሉ።",
+  "The Liturgy of the Apostles and the collection of fourteen anaphoras.": "ቅዳሴ ዘሐዋርያትና የዐሥራ አራቱ ቅዳሴዎች ስብስብ።",
+  "Daily prayers in Ge’ez, Amharic and English.": "የዘወትር ጸሎት በግዕዝ፣ በአማርኛና በእንግሊዝኛ።",
+  "Daily Prayers": "ጸሎት ዘዘወትር",
+  "Reading options": "የንባብ አማራጮች",
+  "Read prayer": "ጸሎቱን ያንብቡ",
+  "Liturgy of the Apostles (PDF)": "ቅዳሴ ዘሐዋርያት (PDF)",
+  "Choose a month": "ወር ይምረጡ",
+  "Read the texts": "መጻሕፍቱን ያንብቡ",
+  "Links open the source in a new tab. Select a cover for languages, editions and monthly volumes.": "አገናኞቹ ጽሑፎቹን በአዲስ ትር ይከፍታሉ። ቋንቋ፣ እትም ወይም ወር ለመምረጥ የመጽሐፉን ሽፋን ይጫኑ።",
+  "We compare parish calendars and credit the artwork beside each entry. The library links to prayer texts and scans hosted by churches and reference libraries.": "የአጥቢያ አብያተ ክርስቲያናትን የቀን መቁጠሪያዎች እናነጻጽራለን። የእያንዳንዱን ሥዕል ምንጭ እንጠቅሳለን። ቤተ መጻሕፍቱ በአብያተ ክርስቲያናትና በቤተ መጻሕፍት ድረ ገጾች ላይ ወደሚገኙ ጸሎቶችና የመጻሕፍት ቅጂዎች ይመራል።"
+});
